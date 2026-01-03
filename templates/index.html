@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" sizes="32x32" href="static/assets/favicon-32x32-CPjeOVpP.png">
+  <title>Chaukas - Driver Drowsiness Detection System</title>
+  <meta name="description"
+    content="Advanced driver drowsiness detection system. Always on, always watching to keep you safe on the road." />
+  <meta name="author" content="Chaukas" />
+
+  <meta property="og:title" content="Chaukas - Driver Drowsiness Detection" />
+  <meta property="og:description"
+    content="Advanced driver drowsiness detection system. Always on, always watching to keep you safe on the road." />
+  <meta property="og:type" content="website" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+
+
+  <script type="module" crossorigin src="static/assets/index.js"></script>
+  <script type="module" crossorigin src="static/assets/one.js"></script>
+  <script type="module" crossorigin src="static/assets/two.js"></script>
+  <script type="module" crossorigin src="static/assets/three.js"></script>
+  <script type="module" crossorigin src="static/assets/four.js"></script>
+  <script type="module" crossorigin src="static/assets/five.js"></script>
+  <script type="module" crossorigin src="static/assets/six.js"></script>
+
+  <script type="module" crossorigin src="static/assets/seven.js"></script>
+  <script type="module" crossorigin src="static/assets/eight.js"></script>
+  <script type="module" crossorigin src="static/assets/nine.js"></script>
+  <script type="module" crossorigin src="static/assets/ten.js"></script>
+  <script type="module" crossorigin src="static/assets/eleven.js"></script>
+  <script type="module" crossorigin src="static/assets/twelve.js"></script>
+  <script type="module" crossorigin src="static/assets/thirteen.js"></script>
+
+
+
+
+  <link rel="stylesheet" crossorigin href="static/assets/index.css">
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="..."></script>
+
+
+  <script>
+    function syncLocation() {
+      if ("geolocation" in navigator) {
+        navigator.geolocation.getCurrentPosition(function (position) {
+          const lat = position.coords.latitude;
+          const lng = position.coords.longitude;
+
+          // Send to your Flask backend
+          fetch("/update_location", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ lat: lat, lng: lng })
+          })
+            .then(response => console.log("Precise Location Synced"))
+            .catch(err => console.error("Sync Error:", err));
+        }, function (error) {
+          console.error("Geolocation Error:", error);
+        }, { enableHighAccuracy: true });
+      }
+    }
+
+    // Run immediately when page loads
+    syncLocation();
+
+    // Update every 30 seconds to keep the USP "Exact"
+    setInterval(syncLocation, 30000);
+  </script>
+
+</body>
+
+</html>

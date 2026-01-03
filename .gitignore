@@ -1,0 +1,57 @@
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# =========================
+# Virtual Environment
+# =========================
+venv/
+.env
+.env.local
+
+# =========================
+# Database files (local only)
+# =========================
+*.db
+*.sqlite
+*.sqlite3
+
+# =========================
+# Runtime / Cache
+# =========================
+*.log
+*.pid
+
+# =========================
+# OS / Editor files
+# =========================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# =========================
+# Test & Coverage
+# =========================
+.coverage
+htmlcov/
+.pytest_cache/
+
+# =========================
+# Sensitive / Generated Data
+# =========================
+alerts.json
+users.db
+driver_drowsiness.db
+
+# =========================
+# Optional: Model / Temp files
+# (uncomment if generated)
+# =========================
+# *.h5
+# *.pt
+# *.onnx
